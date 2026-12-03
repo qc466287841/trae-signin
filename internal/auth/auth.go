@@ -17,9 +17,10 @@ type Auth struct {
 
 	AccessToken  string
 	RefreshToken string
-	ExpiresAt    int64  // Unix 秒
+	ExpiresAt    int64 // Unix 秒
 	Domain       string
 	ApiHost      string
+	ClientID     string
 	MachineID    string
 	DeviceID     string
 	UID          string
@@ -28,9 +29,9 @@ type Auth struct {
 	FilePath     string
 }
 
-func (a *Auth) Lock()   { a.mu.Lock() }
-func (a *Auth) Unlock() { a.mu.Unlock() }
-func (a *Auth) RLock()  { a.mu.RLock() }
+func (a *Auth) Lock()    { a.mu.Lock() }
+func (a *Auth) Unlock()  { a.mu.Unlock() }
+func (a *Auth) RLock()   { a.mu.RLock() }
 func (a *Auth) RUnlock() { a.mu.RUnlock() }
 
 func (a *Auth) JWT() string {
@@ -66,6 +67,7 @@ func parseNested(raw []byte) (*Auth, error) {
 			ExpiresAt    int64  `json:"expiresAt"`
 			Domain       string `json:"domain"`
 			ApiHost      string `json:"apiHost"`
+			ClientID     string `json:"clientId"`
 			MachineID    string `json:"machineId"`
 			DeviceID     string `json:"deviceId"`
 		} `json:"auth"`
@@ -84,6 +86,7 @@ func parseNested(raw []byte) (*Auth, error) {
 		ExpiresAt:    n.Auth.ExpiresAt,
 		Domain:       n.Auth.Domain,
 		ApiHost:      n.Auth.ApiHost,
+		ClientID:     n.Auth.ClientID,
 		MachineID:    n.Auth.MachineID,
 		DeviceID:     n.Auth.DeviceID,
 		UID:          n.Account.UID,
@@ -99,6 +102,7 @@ func parseFlat(raw []byte) (*Auth, error) {
 		ExpiresAt    int64  `json:"expiresAt"`
 		Domain       string `json:"domain"`
 		ApiHost      string `json:"apiHost"`
+		ClientID     string `json:"clientId"`
 		MachineID    string `json:"machineId"`
 		DeviceID     string `json:"deviceId"`
 		UID          string `json:"uid"`
@@ -114,6 +118,7 @@ func parseFlat(raw []byte) (*Auth, error) {
 		ExpiresAt:    f.ExpiresAt,
 		Domain:       f.Domain,
 		ApiHost:      f.ApiHost,
+		ClientID:     f.ClientID,
 		MachineID:    f.MachineID,
 		DeviceID:     f.DeviceID,
 		UID:          f.UID,
@@ -165,6 +170,7 @@ func (a *Auth) saveAtomicLocked() error {
 			"expiresAt":    a.ExpiresAt,
 			"domain":       a.Domain,
 			"apiHost":      a.ApiHost,
+			"clientId":     a.ClientID,
 			"machineId":    a.MachineID,
 			"deviceId":     a.DeviceID,
 		},

@@ -69,8 +69,12 @@ func (c *Client) RefreshToken(a *auth.Auth) error {
 	if host == "" {
 		host = OAuthHost
 	}
+	clientID := a.ClientID
+	if clientID == "" {
+		clientID = ClientID
+	}
 	body := map[string]any{
-		"ClientID":     ClientID,
+		"ClientID":     clientID,
 		"RefreshToken": a.RefreshToken,
 		"ClientSecret": "-",
 		"UserID":       "",
