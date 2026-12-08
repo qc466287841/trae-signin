@@ -1,11 +1,7 @@
 name: TRAE 每日签到
 
 on:
-  schedule:
-    # 每天 00:00 UTC = 08:00 北京时间
-    - cron: '0 0 * * *'
-    # 备份时段：GitHub Actions 定时任务在低活跃仓库可能延迟或跳过
-    - cron: '0 4 * * *'
+  # 调度由豆包定时任务负责触发，不再使用 GitHub 原生定时
   workflow_dispatch:
 
 permissions:
